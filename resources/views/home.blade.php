@@ -25,6 +25,9 @@
                     <a href="{{ route('login', ['role' => 'kitchen']) }}" class="rounded-xl bg-[#2D211B] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E1511]">
                         Login Dapur
                     </a>
+                    <a href="{{ route('login', ['role' => 'admin']) }}" class="rounded-xl border border-[#6B4423] bg-[#F5EDE4] px-3.5 py-2 text-sm font-semibold text-[#4E3018] transition hover:bg-[#EFE4D8]">
+                        Login Admin
+                    </a>
                 @endauth
             </nav>
         </div>
@@ -44,7 +47,7 @@
                         Setiap meja memiliki token QR unik dan aman. Pembayaran <strong>QRIS</strong> langsung masuk antrian dapur, sedangkan pembayaran <strong>Tunai di Kasir</strong> menunggu konfirmasi kasir sebelum masuk ke <em>Waiting List</em> dapur berdasarkan waktu pembayaran.
                     </p>
                 </div>
-                <div class="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <a href="#qr-meja" class="rounded-2xl border border-[#E8DDD1] bg-[#FAF7F4] p-4 transition hover:border-[#6B4423]">
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#8C7565]">Role 1</p>
                         <p class="mt-1 font-bold text-[#2D211B]">Pengunjung / Meja</p>
@@ -59,6 +62,11 @@
                         <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Role 3</p>
                         <p class="mt-1 font-bold">Dapur (KDS)</p>
                         <p class="mt-1 text-xs text-stone-300">Antrian masak urutan waktu bayar</p>
+                    </a>
+                    <a href="{{ route('login', ['role' => 'admin']) }}" class="rounded-2xl border border-[#D8C7B6] bg-white p-4 transition hover:border-[#6B4423]">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-[#6B4423]">Role 4</p>
+                        <p class="mt-1 font-bold text-[#2D211B]">Admin</p>
+                        <p class="mt-1 text-xs text-[#6E5A4C]">Kelola meja, QR, menu, dan resep</p>
                     </a>
                 </div>
             </div>

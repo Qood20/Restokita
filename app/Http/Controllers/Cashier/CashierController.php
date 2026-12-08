@@ -55,6 +55,7 @@ class CashierController extends Controller
                 'table_name' => $order->table->name,
                 'items_summary' => $order->itemsSummary(),
                 'total_formatted' => $order->formattedTotal(),
+                'ingredient_cost_formatted' => $order->formattedIngredientCost(),
                 'payment_method' => $order->payment_method?->value,
                 'payment_method_label' => $order->payment_method?->label(),
                 'payment_status' => $order->payment_status->value,

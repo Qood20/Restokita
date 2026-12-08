@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminMenuItemController;
+use App\Http\Controllers\Admin\AdminOrderHistoryController;
+use App\Http\Controllers\Admin\AdminTableController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Cashier\CashierController;
 use App\Http\Controllers\Customer\OrderingController;
@@ -16,6 +20,23 @@ Route::post('/login', [LoginController::class, 'store'])
 Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function (): void {
+        Route::get('/', AdminDashboardController::class)->name('index');
+        Route::get('/riwayat-pesanan', AdminOrderHistoryController::class)->name('orders.history');
+        Route::get('/meja', [AdminTableController::class, 'index'])->name('tables.index');
+        Route::post('/meja', [AdminTableController::class, 'store'])->name('tables.store');
+        Route::get('/menu', [AdminMenuItemController::class, 'index'])->name('menu-items.index');
+        Route::get('/menu/tambah', [AdminMenuItemController::class, 'create'])->name('menu-items.create');
+        Route::post('/menu', [AdminMenuItemController::class, 'store'])->name('menu-items.store');
+        Route::get('/menu/{menuItem}/edit', [AdminMenuItemController::class, 'edit'])->name('menu-items.edit');
+        Route::put('/menu/{menuItem}', [AdminMenuItemController::class, 'update'])->name('menu-items.update');
+        Route::patch('/menu/{menuItem}/ketersediaan', [AdminMenuItemController::class, 'toggleAvailability'])
+            ->name('menu-items.toggle');
+    });
 
 Route::prefix('pesan/{table}')->name('customer.')->group(function (): void {
     Route::get('/', [OrderingController::class, 'menu'])->name('menu');

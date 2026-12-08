@@ -32,6 +32,27 @@ class MenuItem extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function ingredients(): HasMany
+    {
+        return $this->hasMany(MenuIngredient::class);
+    }
+
+    public function recipeCostPerPortion(): ?int
+    {
+        $ingredients = $this->ingredients;
+
+        return $ingredients->isEmpty()
+            ? null
+            : (int) $ingredients->sum('cost_per_portion');
+    }
+
+    public function formattedRecipeCostPerPortion(): string
+    {
+        $cost = $this->recipeCostPerPortion();
+
+        return $cost === null ? 'Resep belum dilengkapi' : 'Rp'.number_format($cost, 0, ',', '.');
+    }
+
     #[Scope]
     protected function available(Builder $query): Builder
     {

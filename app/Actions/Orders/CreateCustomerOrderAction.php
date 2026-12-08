@@ -47,6 +47,7 @@ class CreateCustomerOrderAction
 
         return DB::transaction(function () use ($table, $aggregated, $customerNote): Order {
             $menuItems = MenuItem::query()
+                ->with('ingredients')
                 ->whereIn('id', array_keys($aggregated))
                 ->where('is_available', true)
                 ->get()
@@ -59,6 +60,8 @@ class CreateCustomerOrderAction
             }
 
             $totalAmount = 0;
+            $ingredientCostTotal = 0;
+            $allRecipesAvailable = true;
             $linePayloads = [];
 
             foreach ($aggregated as $menuId => $entry) {
@@ -67,12 +70,39 @@ class CreateCustomerOrderAction
                 $subtotal = $menu->price * $entry['quantity'];
                 $totalAmount += $subtotal;
 
+                $ingredientCost = null;
+                $ingredientsSnapshot = null;
+
+                if ($menu->ingredients->isNotEmpty()) {
+                    $ingredientCost = 0;
+                    $ingredientsSnapshot = [];
+
+                    foreach ($menu->ingredients as $ingredient) {
+                        $ingredientLineCost = $ingredient->cost_per_portion * $entry['quantity'];
+                        $ingredientCost += $ingredientLineCost;
+                        $ingredientsSnapshot[] = [
+                            'name' => $ingredient->name,
+                            'amount_per_portion' => $ingredient->amount,
+                            'amount_used' => number_format((float) $ingredient->amount * $entry['quantity'], 3, '.', ''),
+                            'unit' => $ingredient->unit,
+                            'cost_per_portion' => $ingredient->cost_per_portion,
+                            'total_cost' => $ingredientLineCost,
+                        ];
+                    }
+
+                    $ingredientCostTotal += $ingredientCost;
+                } else {
+                    $allRecipesAvailable = false;
+                }
+
                 $linePayloads[] = [
                     'menu_item_id' => $menu->id,
                     'item_name' => $menu->name,
                     'unit_price' => $menu->price,
                     'quantity' => $entry['quantity'],
                     'subtotal' => $subtotal,
+                    'ingredient_cost_total' => $ingredientCost,
+                    'ingredients_snapshot' => $ingredientsSnapshot,
                     'notes' => $entry['notes'] !== '' ? $entry['notes'] : null,
                 ];
             }
@@ -86,6 +116,7 @@ class CreateCustomerOrderAction
                 'payment_status' => PaymentStatus::Unselected,
                 'kitchen_status' => KitchenStatus::AwaitingPayment,
                 'total_amount' => $totalAmount,
+                'ingredient_cost_total' => $allRecipesAvailable ? $ingredientCostTotal : null,
                 'ordered_at' => now(),
                 'paid_at' => null,
             ]);

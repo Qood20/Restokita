@@ -22,7 +22,7 @@ enum UserRole: string
         return match ($this) {
             self::Cashier => 'cashier.index',
             self::Kitchen => 'kitchen.index',
-            self::Admin => 'cashier.index',
+            self::Admin => 'admin.index',
         };
     }
 }

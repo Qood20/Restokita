@@ -25,6 +25,7 @@
                         <th class="px-4 py-3.5">Metode</th>
                         <th class="px-4 py-3.5">Waktu Bayar</th>
                         <th class="px-4 py-3.5">Total</th>
+                        <th class="px-4 py-3.5">Biaya Bahan</th>
                         <th class="px-4 py-3.5">Status Dapur</th>
                     </tr>
                 </thead>
@@ -41,13 +42,14 @@
                             </td>
                             <td class="px-4 py-3.5 font-mono text-xs text-[#6E5A4C]">{{ $order->paid_at?->format('d/m H:i:s') }}</td>
                             <td class="px-4 py-3.5 font-bold">{{ $order->formattedTotal() }}</td>
+                            <td class="px-4 py-3.5 font-semibold text-[#6B4423]">{{ $order->formattedIngredientCost() }}</td>
                             <td class="px-4 py-3.5">
                                 <span class="rounded-full bg-[#F5EDE4] px-2.5 py-1 text-xs font-bold text-[#6B4423]">{{ $order->kitchen_status->label() }}</span>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 py-12 text-center text-sm text-[#8C7565]">Belum ada transaksi lunas.</td>
+                            <td colspan="8" class="px-4 py-12 text-center text-sm text-[#8C7565]">Belum ada transaksi lunas.</td>
                         </tr>
                     @endforelse
                 </tbody>

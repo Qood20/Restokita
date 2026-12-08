@@ -114,7 +114,10 @@
                                     {{ $order->payment_method?->label() ?? '-' }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3.5 font-bold text-[#2D211B]">{{ $order->formattedTotal() }}</td>
+                            <td class="px-4 py-3.5 font-bold text-[#2D211B]">
+                                {{ $order->formattedTotal() }}
+                                <span class="mt-1 block text-[11px] font-medium text-[#8C7565]">Biaya bahan: {{ $order->formattedIngredientCost() }}</span>
+                            </td>
                             <td class="px-4 py-3.5">
                                 @if($isPendingCash)
                                     <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Menunggu Konfirmasi</span>
@@ -245,7 +248,10 @@
                             <span class="block text-[10px] text-[#9B8576]">${order.paid_time ? 'Bayar' : 'Pesan'}</span>
                         </td>
                         <td class="px-4 py-3.5"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${methodBadge}">${escapeHtml(order.payment_method_label)}</span></td>
-                        <td class="px-4 py-3.5 font-bold text-[#2D211B]">${escapeHtml(order.total_formatted)}</td>
+                        <td class="px-4 py-3.5 font-bold text-[#2D211B]">
+                            ${escapeHtml(order.total_formatted)}
+                            <span class="mt-1 block text-[11px] font-medium text-[#8C7565]">Biaya bahan: ${escapeHtml(order.ingredient_cost_formatted)}</span>
+                        </td>
                         <td class="px-4 py-3.5">${statusBadge}</td>
                         <td class="px-4 py-3.5 text-right">${actionHtml}</td>
                     </tr>

@@ -24,6 +24,7 @@ use Illuminate\Support\Str;
     'payment_status',
     'kitchen_status',
     'total_amount',
+    'ingredient_cost_total',
     'ordered_at',
     'paid_at',
     'confirmed_at',
@@ -44,6 +45,7 @@ class Order extends Model
             'payment_status' => PaymentStatus::class,
             'kitchen_status' => KitchenStatus::class,
             'total_amount' => 'integer',
+            'ingredient_cost_total' => 'integer',
             'ordered_at' => 'datetime',
             'paid_at' => 'datetime',
             'confirmed_at' => 'datetime',
@@ -130,6 +132,13 @@ class Order extends Model
     public function formattedTotal(): string
     {
         return 'Rp'.number_format($this->total_amount, 0, ',', '.');
+    }
+
+    public function formattedIngredientCost(): string
+    {
+        return $this->ingredient_cost_total === null
+            ? 'Belum dihitung'
+            : 'Rp'.number_format($this->ingredient_cost_total, 0, ',', '.');
     }
 
     public function itemsSummary(): string
