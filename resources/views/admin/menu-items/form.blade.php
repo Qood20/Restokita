@@ -24,14 +24,14 @@
     <div class="flex items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold tracking-tight">{{ $isEditing ? 'Edit Menu & Resep' : 'Tambah Menu' }}</h1>
-            <p class="mt-1 text-sm text-[#6E5A4C]">Isi biaya untuk takaran bahan yang digunakan dalam satu porsi.</p>
+            <p class="mt-1 text-sm text-[#5D5B4B]">Isi biaya untuk takaran bahan yang digunakan dalam satu porsi.</p>
         </div>
-        <a href="{{ route('admin.menu-items.index') }}" class="rounded-xl border border-[#DFD1C3] bg-white px-4 py-2 text-xs font-bold text-[#6B4423] hover:bg-[#FAF7F4]">
+        <a href="{{ route('admin.menu-items.index') }}" class="rounded-xl border border-[#D7C18F] bg-white px-4 py-2 text-xs font-bold text-[#FF5A0A] hover:bg-[#FFF0CE]">
             Kembali
         </a>
     </div>
 
-    <form method="POST" action="{{ $isEditing ? route('admin.menu-items.update', $menuItem) : route('admin.menu-items.store') }}" class="mt-6 space-y-6 rounded-3xl border border-[#E8DDD1] bg-white p-5 shadow-xs sm:p-7">
+    <form method="POST" action="{{ $isEditing ? route('admin.menu-items.update', $menuItem) : route('admin.menu-items.store') }}" class="mt-6 space-y-6 rounded-3xl border border-[#E9D4A6] bg-white p-5 shadow-xs sm:p-7">
         @csrf
         @if($isEditing)
             @method('PUT')
@@ -39,12 +39,12 @@
 
         <section class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-[#6E5A4C]">Nama Menu</label>
-                <input id="name" name="name" type="text" maxlength="120" value="{{ old('name', $menuItem->name) }}" required class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] px-3 py-2.5 text-sm focus:border-[#6B4423] focus:outline-none">
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-[#5D5B4B]">Nama Menu</label>
+                <input id="name" name="name" type="text" maxlength="120" value="{{ old('name', $menuItem->name) }}" required class="mt-1.5 w-full rounded-xl border border-[#D7C18F] px-3 py-2.5 text-sm focus:border-[#FF5A0A] focus:outline-none">
             </div>
             <div>
-                <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-[#6E5A4C]">Kategori</label>
-                <select id="category" name="category" required class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] bg-white px-3 py-2.5 text-sm focus:border-[#6B4423] focus:outline-none">
+                <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-[#5D5B4B]">Kategori</label>
+                <select id="category" name="category" required class="mt-1.5 w-full rounded-xl border border-[#D7C18F] bg-white px-3 py-2.5 text-sm focus:border-[#FF5A0A] focus:outline-none">
                     <option value="">Pilih kategori</option>
                     @foreach(\App\Enums\MenuCategory::cases() as $category)
                         <option value="{{ $category->value }}" @selected(old('category', $menuItem->category?->value) === $category->value)>{{ $category->label() }}</option>
@@ -52,48 +52,48 @@
                 </select>
             </div>
             <div>
-                <label for="price" class="block text-xs font-semibold uppercase tracking-wider text-[#6E5A4C]">Harga Jual (Rp)</label>
-                <input id="price" name="price" type="number" min="1" step="1" value="{{ old('price', $menuItem->price) }}" required class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] px-3 py-2.5 text-sm focus:border-[#6B4423] focus:outline-none">
+                <label for="price" class="block text-xs font-semibold uppercase tracking-wider text-[#5D5B4B]">Harga Jual (Rp)</label>
+                <input id="price" name="price" type="number" min="1" step="1" value="{{ old('price', $menuItem->price) }}" required class="mt-1.5 w-full rounded-xl border border-[#D7C18F] px-3 py-2.5 text-sm focus:border-[#FF5A0A] focus:outline-none">
             </div>
             <div>
-                <label for="image_url" class="block text-xs font-semibold uppercase tracking-wider text-[#6E5A4C]">Path/URL Gambar (opsional)</label>
-                <input id="image_url" name="image_url" type="text" maxlength="255" value="{{ old('image_url', $menuItem->image_url) }}" placeholder="/images/menu/nasi-goreng.svg" class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] px-3 py-2.5 text-sm focus:border-[#6B4423] focus:outline-none">
+                <label for="image_url" class="block text-xs font-semibold uppercase tracking-wider text-[#5D5B4B]">Path/URL Gambar (opsional)</label>
+                <input id="image_url" name="image_url" type="text" maxlength="255" value="{{ old('image_url', $menuItem->image_url) }}" placeholder="/images/menu/nasi-goreng.svg" class="mt-1.5 w-full rounded-xl border border-[#D7C18F] px-3 py-2.5 text-sm focus:border-[#FF5A0A] focus:outline-none">
             </div>
             <div class="sm:col-span-2">
-                <label for="description" class="block text-xs font-semibold uppercase tracking-wider text-[#6E5A4C]">Deskripsi (opsional)</label>
-                <textarea id="description" name="description" rows="3" maxlength="2000" class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] px-3 py-2.5 text-sm focus:border-[#6B4423] focus:outline-none">{{ old('description', $menuItem->description) }}</textarea>
+                <label for="description" class="block text-xs font-semibold uppercase tracking-wider text-[#5D5B4B]">Deskripsi (opsional)</label>
+                <textarea id="description" name="description" rows="3" maxlength="2000" class="mt-1.5 w-full rounded-xl border border-[#D7C18F] px-3 py-2.5 text-sm focus:border-[#FF5A0A] focus:outline-none">{{ old('description', $menuItem->description) }}</textarea>
             </div>
         </section>
 
-        <section class="border-t border-[#EFE6DC] pt-5">
+        <section class="border-t border-[#F2DFAF] pt-5">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 class="text-lg font-bold">Bahan per porsi</h2>
-                    <p class="text-xs text-[#6E5A4C]">Maksimal 4 bahan. Masukkan total biaya untuk takaran bahan tersebut dalam satu porsi.</p>
+                    <p class="text-xs text-[#5D5B4B]">Maksimal 4 bahan. Masukkan total biaya untuk takaran bahan tersebut dalam satu porsi.</p>
                 </div>
-                <button id="add-ingredient" type="button" class="rounded-xl border border-[#DFD1C3] px-3 py-2 text-xs font-bold text-[#6B4423] hover:bg-[#FAF7F4]">
+                <button id="add-ingredient" type="button" class="rounded-xl border border-[#D7C18F] px-3 py-2 text-xs font-bold text-[#FF5A0A] hover:bg-[#FFF0CE]">
                     + Tambah Bahan
                 </button>
             </div>
 
             <div id="ingredient-rows" class="mt-4 space-y-3">
                 @foreach($ingredientRows as $index => $ingredient)
-                    <div data-ingredient-row class="grid grid-cols-1 gap-3 rounded-2xl border border-[#EFE6DC] bg-[#FAF7F4] p-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_1fr_auto] xl:items-end">
+                    <div data-ingredient-row class="grid grid-cols-1 gap-3 rounded-2xl border border-[#F2DFAF] bg-[#FFF0CE] p-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_1fr_auto] xl:items-end">
                         <div>
-                            <label class="block text-[11px] font-semibold text-[#6E5A4C]">Nama Bahan</label>
-                            <input name="ingredients[{{ $index }}][name]" value="{{ $ingredient['name'] ?? '' }}" maxlength="100" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="Nasi">
+                            <label class="block text-[11px] font-semibold text-[#5D5B4B]">Nama Bahan</label>
+                            <input name="ingredients[{{ $index }}][name]" value="{{ $ingredient['name'] ?? '' }}" maxlength="100" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="Nasi">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-[#6E5A4C]">Takaran</label>
-                            <input name="ingredients[{{ $index }}][amount]" type="number" min="0.001" max="9999999.999" step="0.001" value="{{ $ingredient['amount'] ?? '' }}" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="200">
+                            <label class="block text-[11px] font-semibold text-[#5D5B4B]">Takaran</label>
+                            <input name="ingredients[{{ $index }}][amount]" type="number" min="0.001" max="9999999.999" step="0.001" value="{{ $ingredient['amount'] ?? '' }}" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="200">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-[#6E5A4C]">Satuan</label>
-                            <input name="ingredients[{{ $index }}][unit]" value="{{ $ingredient['unit'] ?? '' }}" maxlength="20" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="gram / butir">
+                            <label class="block text-[11px] font-semibold text-[#5D5B4B]">Satuan</label>
+                            <input name="ingredients[{{ $index }}][unit]" value="{{ $ingredient['unit'] ?? '' }}" maxlength="20" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="gram / butir">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-[#6E5A4C]">Biaya Takaran per Porsi (Rp)</label>
-                            <input name="ingredients[{{ $index }}][cost_per_portion]" type="number" min="0" max="2000000000" step="1" value="{{ $ingredient['cost_per_portion'] ?? '' }}" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="3000">
+                            <label class="block text-[11px] font-semibold text-[#5D5B4B]">Biaya Takaran per Porsi (Rp)</label>
+                            <input name="ingredients[{{ $index }}][cost_per_portion]" type="number" min="0" max="2000000000" step="1" value="{{ $ingredient['cost_per_portion'] ?? '' }}" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="3000">
                         </div>
                         <button type="button" data-remove-ingredient class="rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">
                             Hapus
@@ -103,31 +103,31 @@
             </div>
         </section>
 
-        <div class="flex flex-wrap justify-end gap-3 border-t border-[#EFE6DC] pt-5">
-            <a href="{{ route('admin.menu-items.index') }}" class="rounded-xl border border-[#DFD1C3] px-4 py-2.5 text-sm font-semibold text-[#6E5A4C] hover:bg-[#FAF7F4]">Batal</a>
-            <button type="submit" class="rounded-xl bg-[#6B4423] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#4E3018]">
+        <div class="flex flex-wrap justify-end gap-3 border-t border-[#F2DFAF] pt-5">
+            <a href="{{ route('admin.menu-items.index') }}" class="rounded-xl border border-[#D7C18F] px-4 py-2.5 text-sm font-semibold text-[#5D5B4B] hover:bg-[#FFF0CE]">Batal</a>
+            <button type="submit" class="rounded-xl bg-[#FF5A0A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#D94800]">
                 {{ $isEditing ? 'Simpan Perubahan' : 'Simpan Menu' }}
             </button>
         </div>
     </form>
 
     <template id="ingredient-row-template">
-        <div data-ingredient-row class="grid grid-cols-1 gap-3 rounded-2xl border border-[#EFE6DC] bg-[#FAF7F4] p-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_1fr_auto] xl:items-end">
+        <div data-ingredient-row class="grid grid-cols-1 gap-3 rounded-2xl border border-[#F2DFAF] bg-[#FFF0CE] p-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.8fr_1fr_auto] xl:items-end">
             <div>
-                <label class="block text-[11px] font-semibold text-[#6E5A4C]">Nama Bahan</label>
-                <input name="ingredients[__INDEX__][name]" maxlength="100" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="Nasi">
+                <label class="block text-[11px] font-semibold text-[#5D5B4B]">Nama Bahan</label>
+                <input name="ingredients[__INDEX__][name]" maxlength="100" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="Nasi">
             </div>
             <div>
-                <label class="block text-[11px] font-semibold text-[#6E5A4C]">Takaran</label>
-                <input name="ingredients[__INDEX__][amount]" type="number" min="0.001" max="9999999.999" step="0.001" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="200">
+                <label class="block text-[11px] font-semibold text-[#5D5B4B]">Takaran</label>
+                <input name="ingredients[__INDEX__][amount]" type="number" min="0.001" max="9999999.999" step="0.001" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="200">
             </div>
             <div>
-                <label class="block text-[11px] font-semibold text-[#6E5A4C]">Satuan</label>
-                <input name="ingredients[__INDEX__][unit]" maxlength="20" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="gram / butir">
+                <label class="block text-[11px] font-semibold text-[#5D5B4B]">Satuan</label>
+                <input name="ingredients[__INDEX__][unit]" maxlength="20" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="gram / butir">
             </div>
             <div>
-                <label class="block text-[11px] font-semibold text-[#6E5A4C]">Biaya Takaran per Porsi (Rp)</label>
-                <input name="ingredients[__INDEX__][cost_per_portion]" type="number" min="0" max="2000000000" step="1" required class="mt-1 w-full rounded-lg border border-[#DFD1C3] bg-white px-3 py-2 text-sm" placeholder="3000">
+                <label class="block text-[11px] font-semibold text-[#5D5B4B]">Biaya Takaran per Porsi (Rp)</label>
+                <input name="ingredients[__INDEX__][cost_per_portion]" type="number" min="0" max="2000000000" step="1" required class="mt-1 w-full rounded-lg border border-[#D7C18F] bg-white px-3 py-2 text-sm" placeholder="3000">
             </div>
             <button type="button" data-remove-ingredient class="rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">
                 Hapus

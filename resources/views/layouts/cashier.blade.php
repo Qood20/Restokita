@@ -8,10 +8,10 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F6F3EF] text-[#2D211B] antialiased">
+<body class="min-h-screen bg-[#FFF0CE] text-[#073D2B] antialiased">
     <div class="flex min-h-screen flex-col lg:flex-row">
         {{-- Espresso POS Sidebar --}}
-        <aside class="flex w-full shrink-0 flex-col justify-between bg-[#2D211B] px-5 py-6 text-white lg:w-64">
+        <aside class="flex w-full shrink-0 flex-col justify-between bg-[#073D2B] px-5 py-6 text-white lg:w-64">
             <div>
                 <div class="flex items-center justify-between border-b border-white/10 pb-5">
                     <x-brand-logo light subtitle="Point of Sale · Kasir" />
@@ -20,25 +20,25 @@
                 <nav class="mt-6 space-y-1.5" aria-label="Navigasi Kasir">
                     <a
                         href="{{ route('cashier.index') }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.index') && request('filter') !== 'pending' ? 'bg-[#6B4423] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.index') && request('filter') !== 'pending' ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>Pesanan Masuk</span>
                     </a>
                     <a
                         href="{{ route('cashier.index', ['filter' => 'pending']) }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.index') && request('filter') === 'pending' ? 'bg-[#6B4423] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.index') && request('filter') === 'pending' ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>Konfirmasi Pembayaran</span>
                     </a>
                     <a
                         href="{{ route('cashier.history') }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.history') ? 'bg-[#6B4423] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.history') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>Riwayat Transaksi</span>
                     </a>
                     <a
                         href="{{ route('cashier.tables') }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.tables') ? 'bg-[#6B4423] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('cashier.tables') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>QR Meja & Keamanan</span>
                     </a>

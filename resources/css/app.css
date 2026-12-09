@@ -8,10 +8,10 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-resto-cream: #FAF7F4;
-    --color-resto-sand: #F1E8DF;
-    --color-resto-brown: #6B4423;
-    --color-resto-brown-dark: #4E3018;
-    --color-resto-espresso: #2D211B;
-    --color-resto-kitchen: #1A1512;
+    --color-resto-cream: #FFF0CE;
+    --color-resto-sand: #FBE8BF;
+    --color-resto-brown: #FF5A0A;
+    --color-resto-brown-dark: #D94800;
+    --color-resto-espresso: #073D2B;
+    --color-resto-kitchen: #062F21;
 }
