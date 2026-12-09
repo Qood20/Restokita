@@ -9,11 +9,11 @@
 </head>
 <body class="min-h-screen bg-[#FAF7F4] text-[#2D211B] antialiased">
     <header class="border-b border-[#E8DDD1] bg-white/90 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}">
                 <x-brand-logo subtitle="Sistem Pemesanan Terpadu" />
             </a>
-            <nav class="flex items-center gap-2 sm:gap-3">
+            <nav class="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
                 @auth
                     <a href="{{ route(auth()->user()->role->homeRoute()) }}" class="rounded-xl bg-[#6B4423] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#4E3018]">
                         Buka Panel {{ auth()->user()->role->label() }}
@@ -35,8 +35,8 @@
 
     <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <section class="mb-10 rounded-3xl border border-[#E8DDD1] bg-white p-6 shadow-sm sm:p-8">
-            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div class="max-w-2xl">
+            <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+                <div class="min-w-0 max-w-2xl">
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5EDE4] px-3 py-1 text-xs font-semibold text-[#6B4423]">
                         Alur Pemesanan Digital Resto Kita
                     </span>
@@ -47,7 +47,7 @@
                         Setiap meja memiliki token QR unik dan aman. Pembayaran <strong>QRIS</strong> langsung masuk antrian dapur, sedangkan pembayaran <strong>Tunai di Kasir</strong> menunggu konfirmasi kasir sebelum masuk ke <em>Waiting List</em> dapur berdasarkan waktu pembayaran.
                     </p>
                 </div>
-                <div class="grid shrink-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                     <a href="#qr-meja" class="rounded-2xl border border-[#E8DDD1] bg-[#FAF7F4] p-4 transition hover:border-[#6B4423]">
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#8C7565]">Role 1</p>
                         <p class="mt-1 font-bold text-[#2D211B]">Pengunjung / Meja</p>
@@ -71,7 +71,7 @@
                 </div>
             </div>
 
-            <div class="mt-8 grid grid-cols-1 gap-3 border-t border-[#EFE6DC] pt-6 sm:grid-cols-5">
+            <div class="mt-8 grid grid-cols-1 gap-3 border-t border-[#EFE6DC] pt-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 @foreach([
                     ['1', 'Scan QR Meja', 'Pengunjung scan QR unik di meja'],
                     ['2', 'Pilih Menu', 'Tambah makanan/minuman ke keranjang'],

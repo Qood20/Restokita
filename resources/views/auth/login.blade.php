@@ -31,16 +31,11 @@
                     id="email"
                     name="email"
                     type="email"
-                    value="{{ old('email', match ($preferredRole) {
-                        'admin' => 'admin@restokita.test',
-                        'kitchen' => 'dapur@restokita.test',
-                        'cashier' => 'kasir@restokita.test',
-                        default => '',
-                    }) }}"
+                    value="{{ old('email') }}"
                     required
                     autofocus
                     class="mt-1.5 w-full rounded-xl border border-[#DFD1C3] bg-white px-3.5 py-2.5 text-sm text-[#2D211B] focus:border-[#6B4423] focus:outline-none"
-                    placeholder="kasir@restokita.test"
+                    placeholder="nama@email.com"
                 >
             </div>
 
@@ -66,42 +61,6 @@
             </button>
         </form>
 
-        <div class="mt-6 rounded-2xl border border-[#E8DDD1] bg-white p-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#8C7565]">Akun Demo Cepat (Password: <code class="font-mono text-[#6B4423]">password</code>)</p>
-            <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <button
-                    type="button"
-                    onclick="fillDemo('admin@restokita.test')"
-                    class="rounded-xl border border-[#DFD1C3] bg-[#FAF7F4] px-3 py-2 text-left text-xs transition hover:border-[#6B4423]"
-                >
-                    <span class="block font-bold text-[#2D211B]">Role Admin</span>
-                    <span class="text-[#6E5A4C]">admin@restokita.test</span>
-                </button>
-                <button
-                    type="button"
-                    onclick="fillDemo('kasir@restokita.test')"
-                    class="rounded-xl border border-[#DFD1C3] bg-[#FAF7F4] px-3 py-2 text-left text-xs transition hover:border-[#6B4423]"
-                >
-                    <span class="block font-bold text-[#2D211B]">Role Kasir</span>
-                    <span class="text-[#6E5A4C]">kasir@restokita.test</span>
-                </button>
-                <button
-                    type="button"
-                    onclick="fillDemo('dapur@restokita.test')"
-                    class="rounded-xl border border-[#2D211B] bg-[#2D211B] px-3 py-2 text-left text-xs text-white transition hover:bg-[#1E1511]"
-                >
-                    <span class="block font-bold text-amber-300">Role Dapur</span>
-                    <span class="text-stone-300">dapur@restokita.test</span>
-                </button>
-            </div>
-        </div>
     </div>
-
-    <script>
-        function fillDemo(email) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = 'password';
-        }
-    </script>
 </body>
 </html>

@@ -17,9 +17,7 @@ class LoginController extends Controller
             return redirect()->route($request->user()->role->homeRoute());
         }
 
-        return view('auth.login', [
-            'preferredRole' => $request->query('role'),
-        ]);
+        return view('auth.login');
     }
 
     public function store(LoginRequest $request): RedirectResponse
