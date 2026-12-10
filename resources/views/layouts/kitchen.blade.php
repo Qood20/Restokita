@@ -8,43 +8,43 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#04291D] text-[#FFF7E9] antialiased">
+<body class="min-h-screen bg-[#1E241E] text-[#FAF8F5] antialiased">
     <div class="flex min-h-screen flex-col lg:flex-row">
         {{-- High-Contrast Dark KDS Sidebar --}}
-        <aside class="flex w-full shrink-0 flex-col justify-between border-b border-[#104C36] bg-[#083A2B] px-5 py-6 lg:w-64 lg:border-b-0 lg:border-r">
+        <aside class="flex w-full shrink-0 flex-col justify-between border-b border-[#376A31] bg-[#1E241E] px-5 py-6 lg:w-64 lg:border-b-0 lg:border-r">
             <div>
-                <div class="flex items-center justify-between border-b border-[#104C36] pb-5">
+                <div class="flex items-center justify-between border-b border-[#376A31] pb-5">
                     <x-brand-logo light subtitle="Kitchen Display · Dapur" />
                 </div>
 
                 <nav class="mt-6 space-y-1.5" aria-label="Navigasi Dapur">
                     <a
                         href="{{ route('kitchen.index') }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('kitchen.index') ? 'bg-amber-500 text-[#062F21]' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('kitchen.index') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>Daftar Pesanan</span>
                     </a>
                     <a
                         href="{{ route('kitchen.history') }}"
-                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('kitchen.history') ? 'bg-amber-500 text-[#062F21]' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
+                        class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('kitchen.history') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}"
                     >
                         <span>Riwayat Selesai</span>
                     </a>
                 </nav>
             </div>
 
-            <div class="mt-6 border-t border-[#104C36] pt-4">
-                <div class="mb-3 rounded-xl bg-[#04291D] px-3 py-2.5">
-                    <p class="text-xs font-bold text-amber-400">{{ auth()->user()->name }}</p>
+            <div class="mt-6 border-t border-[#376A31] pt-4">
+                <div class="mb-3 rounded-xl bg-[#1E241E] px-3 py-2.5">
+                    <p class="text-xs font-bold text-[#FAF8F5]">{{ auth()->user()->name }}</p>
                     <p class="text-[11px] text-stone-400">Role: {{ auth()->user()->role->label() }}</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('home') }}" class="flex-1 rounded-xl border border-[#174C37] px-3 py-2 text-center text-xs font-semibold text-stone-300 transition hover:bg-white/10">
+                    <a href="{{ route('home') }}" class="flex-1 rounded-xl border border-[#376A31] px-3 py-2 text-center text-xs font-semibold text-stone-300 transition hover:bg-white/10">
                         Portal QR
                     </a>
                     <form method="POST" action="{{ route('logout') }}" class="flex-1">
                         @csrf
-                        <button type="submit" class="w-full rounded-xl bg-[#104C36] px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-600">
+                        <button type="submit" class="w-full rounded-xl bg-[#376A31] px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-600">
                             Keluar
                         </button>
                     </form>

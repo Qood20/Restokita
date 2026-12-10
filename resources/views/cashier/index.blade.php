@@ -5,10 +5,10 @@
 @section('content')
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-[#073D2B]">Pesanan Masuk</h1>
-            <p class="text-sm text-[#5D5B4B]">Pantau pembayaran QRIS langsung & konfirmasi pembayaran tunai di kasir.</p>
+            <h1 class="text-2xl font-bold tracking-tight text-[#1E241E]">Pesanan Masuk</h1>
+            <p class="text-sm text-[#5A635A]">Pantau pembayaran QRIS langsung & konfirmasi pembayaran tunai di kasir.</p>
         </div>
-        <span class="inline-flex items-center gap-2 rounded-full border border-[#D7C18F] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5D5B4B]">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#E8E6DF] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5A635A]">
             <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
             Sinkronisasi Otomatis Aktif
         </span>
@@ -20,17 +20,17 @@
             <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Menunggu Konfirmasi Tunai</p>
             <p id="stat-pending-cash" class="mt-1.5 text-2xl font-extrabold text-amber-700">{{ $stats['pending_cash_count'] }}</p>
         </div>
-        <div class="rounded-2xl border border-[#E9D4A6] bg-white p-4 shadow-xs">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#74694F]">QRIS Lunas Hari Ini</p>
-            <p id="stat-qris-paid" class="mt-1.5 text-2xl font-extrabold text-[#073D2B]">{{ $stats['qris_paid_today'] }}</p>
+        <div class="rounded-2xl border border-[#E8E6DF] bg-white p-4 shadow-xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#5A635A]">QRIS Lunas Hari Ini</p>
+            <p id="stat-qris-paid" class="mt-1.5 text-2xl font-extrabold text-[#1E241E]">{{ $stats['qris_paid_today'] }}</p>
         </div>
-        <div class="rounded-2xl border border-[#E9D4A6] bg-white p-4 shadow-xs">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#74694F]">Tunai Terkonfirmasi</p>
-            <p id="stat-cash-paid" class="mt-1.5 text-2xl font-extrabold text-[#073D2B]">{{ $stats['cash_paid_today'] }}</p>
+        <div class="rounded-2xl border border-[#E8E6DF] bg-white p-4 shadow-xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#5A635A]">Tunai Terkonfirmasi</p>
+            <p id="stat-cash-paid" class="mt-1.5 text-2xl font-extrabold text-[#1E241E]">{{ $stats['cash_paid_today'] }}</p>
         </div>
-        <div class="rounded-2xl border border-[#E9D4A6] bg-white p-4 shadow-xs">
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#74694F]">Omzet Lunas Hari Ini</p>
-            <p id="stat-today-revenue" class="mt-1.5 text-2xl font-extrabold text-[#FF5A0A]">{{ $stats['today_revenue_formatted'] }}</p>
+        <div class="rounded-2xl border border-[#E8E6DF] bg-white p-4 shadow-xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#5A635A]">Omzet Lunas Hari Ini</p>
+            <p id="stat-today-revenue" class="mt-1.5 text-2xl font-extrabold text-[#2D5A27]">{{ $stats['today_revenue_formatted'] }}</p>
         </div>
     </div>
 
@@ -49,7 +49,7 @@
     </div>
 
     {{-- Filter Tabs --}}
-    <div class="mt-6 flex flex-wrap gap-2 border-b border-[#E9D4A6] pb-3">
+    <div class="mt-6 flex flex-wrap gap-2 border-b border-[#E8E6DF] pb-3">
         @foreach([
             'all' => 'Semua Pesanan',
             'qris' => 'QRIS (Langsung)',
@@ -58,7 +58,7 @@
         ] as $key => $label)
             <a
                 href="{{ route('cashier.index', ['filter' => $key]) }}"
-                class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $filter === $key ? 'bg-[#FF5A0A] text-white shadow-xs' : 'bg-white text-[#5D5B4B] hover:bg-[#F2DFAF]' }}"
+                class="rounded-xl px-4 py-2 text-xs font-bold transition {{ $filter === $key ? 'bg-[#2D5A27] text-white shadow-xs' : 'bg-white text-[#5A635A] hover:bg-[#E8E6DF]' }}"
             >
                 {{ $label }}
             </a>
@@ -74,10 +74,10 @@
     </div>
 
     {{-- Orders Ledger Table --}}
-    <div class="mt-5 overflow-hidden rounded-3xl border border-[#E9D4A6] bg-white shadow-xs">
+    <div class="mt-5 overflow-hidden rounded-3xl border border-[#E8E6DF] bg-white shadow-xs">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-[#F2DFAF] text-left text-sm">
-                <thead class="bg-[#FFF0CE] text-xs font-bold uppercase tracking-wider text-[#6B5E48]">
+            <table class="min-w-full divide-y divide-[#E8E6DF] text-left text-sm">
+                <thead class="bg-[#FAF8F5] text-xs font-bold uppercase tracking-wider text-[#5A635A]">
                     <tr>
                         <th class="px-4 py-3.5">No</th>
                         <th class="px-4 py-3.5">Meja & Kode</th>
@@ -89,34 +89,34 @@
                         <th class="px-4 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody id="cashier-orders-body" class="divide-y divide-[#F5E4C0]">
+                <tbody id="cashier-orders-body" class="divide-y divide-[#FAF8F5]">
                     @forelse($orders as $index => $order)
                         @php($isPendingCash = $order->payment_method === \App\Enums\PaymentMethod::Cash && $order->payment_status === \App\Enums\PaymentStatus::Pending)
                         @php($isReadyForDelivery = $order->kitchen_status === \App\Enums\KitchenStatus::Ready)
-                        <tr class="{{ $isPendingCash ? 'bg-amber-50/70' : ($isReadyForDelivery ? 'bg-emerald-50/70' : 'bg-white') }} transition hover:bg-[#FFF0CE]">
-                            <td class="px-4 py-3.5 font-semibold text-[#5D5B4B]">{{ $index + 1 }}</td>
+                        <tr class="{{ $isPendingCash ? 'bg-amber-50/70' : ($isReadyForDelivery ? 'bg-emerald-50/70' : 'bg-white') }} transition hover:bg-[#FAF8F5]">
+                            <td class="px-4 py-3.5 font-semibold text-[#5A635A]">{{ $index + 1 }}</td>
                             <td class="px-4 py-3.5">
-                                <span class="inline-flex rounded-lg bg-[#FCE6B8] px-2.5 py-1 text-xs font-bold text-[#FF5A0A]">{{ $order->table->name }}</span>
-                                <span class="mt-1 block font-mono text-[11px] text-[#74694F]">{{ $order->order_code }}</span>
+                                <span class="inline-flex rounded-lg bg-[#FAF8F5] px-2.5 py-1 text-xs font-bold text-[#2D5A27]">{{ $order->table->name }}</span>
+                                <span class="mt-1 block font-mono text-[11px] text-[#5A635A]">{{ $order->order_code }}</span>
                             </td>
-                            <td class="px-4 py-3.5 font-medium text-[#073D2B]">
+                            <td class="px-4 py-3.5 font-medium text-[#1E241E]">
                                 {{ $order->itemsSummary() }}
                                 @if($order->customer_note)
-                                    <span class="mt-0.5 block text-xs text-[#74694F]">Catatan: {{ $order->customer_note }}</span>
+                                    <span class="mt-0.5 block text-xs text-[#5A635A]">Catatan: {{ $order->customer_note }}</span>
                                 @endif
                             </td>
-                            <td class="px-4 py-3.5 font-mono text-xs text-[#5D5B4B]">
+                            <td class="px-4 py-3.5 font-mono text-xs text-[#5A635A]">
                                 {{ ($order->paid_at ?? $order->ordered_at)->format('H:i') }}
-                                <span class="block text-[10px] text-[#82745F]">{{ $order->paid_at ? 'Bayar' : 'Pesan' }}</span>
+                                <span class="block text-[10px] text-[#5A635A]">{{ $order->paid_at ? 'Bayar' : 'Pesan' }}</span>
                             </td>
                             <td class="px-4 py-3.5">
                                 <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold {{ $order->payment_method === \App\Enums\PaymentMethod::Qris ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800' }}">
                                     {{ $order->payment_method?->label() ?? '-' }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3.5 font-bold text-[#073D2B]">
+                            <td class="px-4 py-3.5 font-bold text-[#1E241E]">
                                 {{ $order->formattedTotal() }}
-                                <span class="mt-1 block text-[11px] font-medium text-[#74694F]">Biaya bahan: {{ $order->formattedIngredientCost() }}</span>
+                                <span class="mt-1 block text-[11px] font-medium text-[#5A635A]">Biaya bahan: {{ $order->formattedIngredientCost() }}</span>
                             </td>
                             <td class="px-4 py-3.5">
                                 @if($isPendingCash)
@@ -132,7 +132,7 @@
                                     <div class="inline-flex items-center gap-2">
                                         <form method="POST" action="{{ route('cashier.orders.confirm', $order) }}">
                                             @csrf
-                                            <button type="submit" class="rounded-xl bg-[#FF5A0A] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#D94800]">
+                                            <button type="submit" class="rounded-xl bg-[#2D5A27] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#1E241E]">
                                                 Konfirmasi
                                             </button>
                                         </form>
@@ -157,7 +157,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-4 py-12 text-center text-sm text-[#74694F]">
+                            <td colspan="8" class="px-4 py-12 text-center text-sm text-[#5A635A]">
                                 Belum ada pesanan masuk pada filter ini.
                             </td>
                         </tr>
@@ -199,7 +199,7 @@
 
             const tbody = document.getElementById('cashier-orders-body');
             if (data.orders.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-12 text-center text-sm text-[#74694F]">Belum ada pesanan masuk pada filter ini.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-12 text-center text-sm text-[#5A635A]">Belum ada pesanan masuk pada filter ini.</td></tr>';
                 return;
             }
 
@@ -217,7 +217,7 @@
                     ? `<div class="inline-flex items-center gap-2">
                         <form method="POST" action="${order.confirm_url}">
                             <input type="hidden" name="_token" value="${csrfToken}">
-                            <button type="submit" class="rounded-xl bg-[#FF5A0A] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#D94800]">Konfirmasi</button>
+                            <button type="submit" class="rounded-xl bg-[#2D5A27] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#1E241E]">Konfirmasi</button>
                         </form>
                         <form method="POST" action="${order.cancel_url}">
                             <input type="hidden" name="_token" value="${csrfToken}">
@@ -232,25 +232,25 @@
                         : '<span class="text-xs font-semibold text-emerald-700">Lunas & Masuk Dapur</span>';
 
                 const noteHtml = order.customer_note
-                    ? `<span class="mt-0.5 block text-xs text-[#74694F]">Catatan: ${escapeHtml(order.customer_note)}</span>`
+                    ? `<span class="mt-0.5 block text-xs text-[#5A635A]">Catatan: ${escapeHtml(order.customer_note)}</span>`
                     : '';
 
                 return `
-                    <tr class="${rowBg} transition hover:bg-[#FFF0CE]">
-                        <td class="px-4 py-3.5 font-semibold text-[#5D5B4B]">${idx + 1}</td>
+                    <tr class="${rowBg} transition hover:bg-[#FAF8F5]">
+                        <td class="px-4 py-3.5 font-semibold text-[#5A635A]">${idx + 1}</td>
                         <td class="px-4 py-3.5">
-                            <span class="inline-flex rounded-lg bg-[#FCE6B8] px-2.5 py-1 text-xs font-bold text-[#FF5A0A]">${escapeHtml(order.table_name)}</span>
-                            <span class="mt-1 block font-mono text-[11px] text-[#74694F]">${escapeHtml(order.order_code)}</span>
+                            <span class="inline-flex rounded-lg bg-[#FAF8F5] px-2.5 py-1 text-xs font-bold text-[#2D5A27]">${escapeHtml(order.table_name)}</span>
+                            <span class="mt-1 block font-mono text-[11px] text-[#5A635A]">${escapeHtml(order.order_code)}</span>
                         </td>
-                        <td class="px-4 py-3.5 font-medium text-[#073D2B]">${escapeHtml(order.items_summary)}${noteHtml}</td>
-                        <td class="px-4 py-3.5 font-mono text-xs text-[#5D5B4B]">
+                        <td class="px-4 py-3.5 font-medium text-[#1E241E]">${escapeHtml(order.items_summary)}${noteHtml}</td>
+                        <td class="px-4 py-3.5 font-mono text-xs text-[#5A635A]">
                             ${escapeHtml(order.paid_time || order.ordered_time)}
-                            <span class="block text-[10px] text-[#82745F]">${order.paid_time ? 'Bayar' : 'Pesan'}</span>
+                            <span class="block text-[10px] text-[#5A635A]">${order.paid_time ? 'Bayar' : 'Pesan'}</span>
                         </td>
                         <td class="px-4 py-3.5"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${methodBadge}">${escapeHtml(order.payment_method_label)}</span></td>
-                        <td class="px-4 py-3.5 font-bold text-[#073D2B]">
+                        <td class="px-4 py-3.5 font-bold text-[#1E241E]">
                             ${escapeHtml(order.total_formatted)}
-                            <span class="mt-1 block text-[11px] font-medium text-[#74694F]">Biaya bahan: ${escapeHtml(order.ingredient_cost_formatted)}</span>
+                            <span class="mt-1 block text-[11px] font-medium text-[#5A635A]">Biaya bahan: ${escapeHtml(order.ingredient_cost_formatted)}</span>
                         </td>
                         <td class="px-4 py-3.5">${statusBadge}</td>
                         <td class="px-4 py-3.5 text-right">${actionHtml}</td>

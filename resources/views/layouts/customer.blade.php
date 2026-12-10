@@ -8,15 +8,15 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#FFF0CE] text-[#073D2B] antialiased">
-    <header class="sticky top-0 z-30 border-b border-[#104C36] bg-[#073D2B]/95 backdrop-blur">
+<body class="min-h-screen bg-[#FFF1CE] text-[#1E241E] antialiased">
+    <header class="sticky top-0 z-30 border-b border-[#376A31] bg-[#2D5A27]/95 backdrop-blur">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
             <a href="{{ route('customer.menu', $table) }}">
                 <x-brand-logo light subtitle="Pemesanan Meja Mandiri" />
             </a>
             <div class="flex items-center gap-2.5">
                 @yield('header-actions')
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#D7C18F] bg-[#FCE6B8] px-3.5 py-1.5 text-xs font-bold text-[#FF5A0A] sm:text-sm">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E8E6DF] bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-bold text-[#2D5A27] sm:text-sm">
                     <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                     {{ $table->name }}
                 </span>

@@ -8,25 +8,25 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#FFF0CE] text-[#073D2B] antialiased">
+<body class="min-h-screen bg-[#FFF1CE] text-[#1E241E] antialiased">
     <div class="flex min-h-screen flex-col lg:flex-row">
-        <aside class="flex w-full shrink-0 flex-col justify-between bg-[#073D2B] px-5 py-6 text-white lg:w-64">
+        <aside class="flex w-full shrink-0 flex-col justify-between bg-[#1E241E] px-5 py-6 text-white lg:w-64">
             <div>
                 <div class="border-b border-white/10 pb-5">
                     <x-brand-logo light subtitle="Administrasi · Resto Kita" />
                 </div>
 
                 <nav class="mt-6 space-y-1.5" aria-label="Navigasi Admin">
-                    <a href="{{ route('admin.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.index') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route('admin.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.index') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
                         Dashboard
                     </a>
-                    <a href="{{ route('admin.tables.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.tables.*') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route('admin.tables.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.tables.*') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
                         Meja & QR
                     </a>
-                    <a href="{{ route('admin.menu-items.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.menu-items.*') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route('admin.menu-items.index') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.menu-items.*') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
                         Menu & Resep Bahan
                     </a>
-                    <a href="{{ route('admin.orders.history') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.orders.history') ? 'bg-[#FF5A0A] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route('admin.orders.history') }}" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.orders.history') ? 'bg-[#2D5A27] text-white' : 'text-stone-300 hover:bg-white/10 hover:text-white' }}">
                         Riwayat & Biaya Pesanan
                     </a>
                 </nav>
@@ -34,7 +34,7 @@
 
             <div class="mt-6 border-t border-white/10 pt-4">
                 <div class="mb-3 rounded-xl bg-white/5 px-3 py-2.5">
-                    <p class="text-xs font-bold text-amber-300">{{ auth()->user()->name }}</p>
+                    <p class="text-xs font-bold text-[#FAF8F5]">{{ auth()->user()->name }}</p>
                     <p class="text-[11px] text-stone-300">Role: {{ auth()->user()->role->label() }}</p>
                 </div>
                 <div class="flex items-center gap-2">

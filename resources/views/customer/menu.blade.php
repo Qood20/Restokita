@@ -4,7 +4,7 @@
 
 @section('header-actions')
     @if($recentOrder && $recentOrder->kitchen_status !== \App\Enums\KitchenStatus::Completed && $recentOrder->kitchen_status !== \App\Enums\KitchenStatus::Cancelled)
-        <a href="{{ route('customer.status', ['table' => $table, 'order' => $recentOrder]) }}" class="rounded-full bg-[#FF5A0A] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#D94800]">
+        <a href="{{ route('customer.status', ['table' => $table, 'order' => $recentOrder]) }}" class="rounded-full bg-[#2D5A27] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#1E241E]">
             Status Pesanan ({{ $recentOrder->order_code }})
         </a>
     @endif
@@ -14,17 +14,17 @@
     <div class="grid grid-cols-1 gap-7 lg:grid-cols-12">
         {{-- Menu Section --}}
         <section class="lg:col-span-8">
-            <div class="mb-5 rounded-3xl border border-[#E9D4A6] bg-gradient-to-r from-[#075033] to-[#0B6A43] p-5 text-white shadow-sm sm:p-6">
-                <p class="text-xs font-semibold uppercase tracking-wider text-amber-200">Selamat Datang di Resto Kita</p>
+            <div class="mb-5 rounded-3xl border border-[#E8E6DF] bg-gradient-to-r from-[#2D5A27] to-[#376A31] p-5 text-white shadow-sm sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#FAF8F5]">Selamat Datang di Resto Kita</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Menu Kami</h1>
-                <p class="mt-1 text-sm text-amber-100/90">Pilih hidangan favorit untuk <strong>{{ $table->name }}</strong>, lalu lanjutkan ke pembayaran QRIS atau Kasir.</p>
+                <p class="mt-1 text-sm text-white/90">Pilih hidangan favorit untuk <strong>{{ $table->name }}</strong>, lalu lanjutkan ke pembayaran QRIS atau Kasir.</p>
             </div>
 
             <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Menu">
-                    <button type="button" data-filter="all" class="filter-tab rounded-full bg-[#FF5A0A] px-4 py-2 text-xs font-bold text-white transition">Semua</button>
-                    <button type="button" data-filter="makanan" class="filter-tab rounded-full border border-[#D7C18F] bg-white px-4 py-2 text-xs font-bold text-[#5D5B4B] transition hover:bg-[#FCE6B8]">Makanan</button>
-                    <button type="button" data-filter="minuman" class="filter-tab rounded-full border border-[#D7C18F] bg-white px-4 py-2 text-xs font-bold text-[#5D5B4B] transition hover:bg-[#FCE6B8]">Minuman</button>
+                    <button type="button" data-filter="all" class="filter-tab rounded-full bg-[#2D5A27] px-4 py-2 text-xs font-bold text-white transition">Semua</button>
+                    <button type="button" data-filter="makanan" class="filter-tab rounded-full border border-[#E8E6DF] bg-white px-4 py-2 text-xs font-bold text-[#5A635A] transition hover:bg-[#FAF8F5]">Makanan</button>
+                    <button type="button" data-filter="minuman" class="filter-tab rounded-full border border-[#E8E6DF] bg-white px-4 py-2 text-xs font-bold text-[#5A635A] transition hover:bg-[#FAF8F5]">Minuman</button>
                 </div>
 
                 <div class="relative w-full sm:w-60">
@@ -32,7 +32,7 @@
                         id="menu-search"
                         type="search"
                         placeholder="Cari menu..."
-                        class="w-full rounded-full border border-[#D7C18F] bg-white py-2 pl-4 pr-3 text-sm text-[#073D2B] placeholder:text-[#82745F] focus:border-[#FF5A0A] focus:outline-none"
+                        class="w-full rounded-full border border-[#E8E6DF] bg-white py-2 pl-4 pr-3 text-sm text-[#1E241E] placeholder:text-[#5A635A] focus:border-[#2D5A27] focus:outline-none"
                     >
                 </div>
             </div>
@@ -40,41 +40,41 @@
             <div id="menu-grid" class="grid grid-cols-1 gap-4 pb-24 sm:grid-cols-2 lg:pb-6">
                 @foreach($menuItems as $item)
                     <article
-                        class="menu-card flex flex-col overflow-hidden rounded-3xl border border-[#E9D4A6] bg-white shadow-sm transition hover:shadow-md"
+                        class="menu-card flex flex-col overflow-hidden rounded-3xl border border-[#E8E6DF] bg-white shadow-sm transition hover:shadow-md"
                         data-id="{{ $item->id }}"
                         data-name="{{ strtolower($item->name) }}"
                         data-title="{{ $item->name }}"
                         data-price="{{ $item->price }}"
                         data-category="{{ $item->category->value }}"
                     >
-                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#FCE6B8]">
+                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF8F5]">
                             <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="h-full w-full object-cover">
-                            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#FF5A0A] backdrop-blur">
+                            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#2D5A27] backdrop-blur">
                                 {{ $item->category->label() }}
                             </span>
                         </div>
 
                         <div class="flex flex-1 flex-col justify-between p-4">
                             <div>
-                                <h2 class="text-base font-bold text-[#073D2B]">{{ $item->name }}</h2>
-                                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6B5E48]">{{ $item->description }}</p>
+                                <h2 class="text-base font-bold text-[#1E241E]">{{ $item->name }}</h2>
+                                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5A635A]">{{ $item->description }}</p>
                             </div>
 
                             <div class="mt-4 flex items-center justify-between gap-2">
-                                <span class="text-base font-extrabold text-[#FF5A0A]">{{ $item->formattedPrice() }}</span>
+                                <span class="text-base font-extrabold text-[#2D5A27]">{{ $item->formattedPrice() }}</span>
 
                                 <div class="flex items-center gap-1.5">
                                     <button
                                         type="button"
                                         onclick="updateCart({{ $item->id }}, -1)"
-                                        class="qty-minus hidden h-8 w-8 items-center justify-center rounded-full border border-[#D7C18F] bg-[#FFF0CE] text-base font-bold text-[#FF5A0A] transition hover:bg-[#F4DDA8]"
+                                        class="qty-minus hidden h-8 w-8 items-center justify-center rounded-full border border-[#E8E6DF] bg-[#FAF8F5] text-base font-bold text-[#2D5A27] transition hover:bg-[#FAF8F5]"
                                         aria-label="Kurangi {{ $item->name }}"
                                     >&minus;</button>
-                                    <span class="qty-badge hidden min-w-[1.5rem] text-center text-sm font-bold text-[#073D2B]">0</span>
+                                    <span class="qty-badge hidden min-w-[1.5rem] text-center text-sm font-bold text-[#1E241E]">0</span>
                                     <button
                                         type="button"
                                         onclick="updateCart({{ $item->id }}, 1)"
-                                        class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5A0A] text-base font-bold text-white shadow-sm transition hover:bg-[#D94800]"
+                                        class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#2D5A27] text-base font-bold text-white shadow-sm transition hover:bg-[#1E241E]"
                                         aria-label="Tambah {{ $item->name }}"
                                     >+</button>
                                 </div>
@@ -87,46 +87,46 @@
 
         {{-- Desktop Cart Panel --}}
         <aside class="hidden lg:col-span-4 lg:block">
-            <div class="sticky top-24 rounded-3xl border border-[#E9D4A6] bg-white p-6 shadow-sm">
-                <div class="flex items-center justify-between border-b border-[#F2DFAF] pb-4">
+            <div class="sticky top-24 rounded-3xl border border-[#E8E6DF] bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between border-b border-[#E8E6DF] pb-4">
                     <div>
-                        <h2 class="text-lg font-bold text-[#073D2B]">Keranjang Pesanan</h2>
-                        <p class="text-xs text-[#6B5E48]">{{ $table->name }} &bull; Pesan langsung tanpa antre</p>
+                        <h2 class="text-lg font-bold text-[#1E241E]">Keranjang Pesanan</h2>
+                        <p class="text-xs text-[#5A635A]">{{ $table->name }} &bull; Pesan langsung tanpa antre</p>
                     </div>
-                    <span id="desktop-item-count" class="rounded-full bg-[#FCE6B8] px-2.5 py-1 text-xs font-bold text-[#FF5A0A]">0 item</span>
+                    <span id="desktop-item-count" class="rounded-full bg-[#FAF8F5] px-2.5 py-1 text-xs font-bold text-[#2D5A27]">0 item</span>
                 </div>
 
                 <div id="desktop-cart-empty" class="py-10 text-center">
-                    <p class="text-sm font-medium text-[#74694F]">Belum ada menu dipilih.</p>
-                    <p class="mt-1 text-xs text-[#82745F]">Tekan tombol <strong>+</strong> pada menu untuk menambahkan ke keranjang.</p>
+                    <p class="text-sm font-medium text-[#5A635A]">Belum ada menu dipilih.</p>
+                    <p class="mt-1 text-xs text-[#5A635A]">Tekan tombol <strong>+</strong> pada menu untuk menambahkan ke keranjang.</p>
                 </div>
 
                 <div id="desktop-cart-list" class="hidden max-h-72 space-y-3 overflow-y-auto py-4"></div>
 
-                <form id="order-form" method="POST" action="{{ route('customer.orders.store', $table) }}" class="mt-2 border-t border-[#F2DFAF] pt-4">
+                <form id="order-form" method="POST" action="{{ route('customer.orders.store', $table) }}" class="mt-2 border-t border-[#E8E6DF] pt-4">
                     @csrf
                     <div id="form-hidden-inputs"></div>
 
-                    <label for="customer_note" class="block text-xs font-semibold text-[#5D5B4B]">Catatan Pesanan (Opsional)</label>
+                    <label for="customer_note" class="block text-xs font-semibold text-[#5A635A]">Catatan Pesanan (Opsional)</label>
                     <input
                         id="customer_note"
                         name="customer_note"
                         type="text"
                         maxlength="255"
                         placeholder="Contoh: tidak pedas, es sedikit..."
-                        class="mt-1.5 w-full rounded-xl border border-[#D7C18F] bg-[#FFF0CE] px-3 py-2 text-xs text-[#073D2B] focus:border-[#FF5A0A] focus:outline-none"
+                        class="mt-1.5 w-full rounded-xl border border-[#E8E6DF] bg-[#FAF8F5] px-3 py-2 text-xs text-[#1E241E] focus:border-[#2D5A27] focus:outline-none"
                     >
 
                     <div class="mt-4 flex items-center justify-between">
-                        <span class="text-sm font-medium text-[#5D5B4B]">Total Pembayaran</span>
-                        <span id="desktop-cart-total" class="text-xl font-extrabold text-[#073D2B]">Rp0</span>
+                        <span class="text-sm font-medium text-[#5A635A]">Total Pembayaran</span>
+                        <span id="desktop-cart-total" class="text-xl font-extrabold text-[#1E241E]">Rp0</span>
                     </div>
 
                     <button
                         id="desktop-submit-btn"
                         type="submit"
                         disabled
-                        class="mt-4 w-full rounded-2xl bg-[#FF5A0A] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#D94800] disabled:cursor-not-allowed disabled:bg-[#BDA980]"
+                        class="mt-4 w-full rounded-2xl bg-[#2D5A27] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1E241E] disabled:cursor-not-allowed disabled:bg-[#BDA980]"
                     >
                         Pesan Sekarang
                     </button>
@@ -136,16 +136,16 @@
     </div>
 
     {{-- Mobile Floating Cart Bar --}}
-    <div id="mobile-cart-bar" class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-[#E9D4A6] bg-white/95 p-3.5 shadow-xl backdrop-blur lg:hidden">
+    <div id="mobile-cart-bar" class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-[#E8E6DF] bg-white/95 p-3.5 shadow-xl backdrop-blur lg:hidden">
         <div class="mx-auto flex max-w-xl items-center justify-between gap-3">
             <div>
-                <p id="mobile-item-count" class="text-xs font-semibold text-[#6B5E48]">0 item dipilih</p>
-                <p id="mobile-cart-total" class="text-lg font-extrabold text-[#073D2B]">Rp0</p>
+                <p id="mobile-item-count" class="text-xs font-semibold text-[#5A635A]">0 item dipilih</p>
+                <p id="mobile-cart-total" class="text-lg font-extrabold text-[#1E241E]">Rp0</p>
             </div>
             <button
                 type="button"
                 onclick="openMobileCheckout()"
-                class="rounded-2xl bg-[#FF5A0A] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#D94800]"
+                class="rounded-2xl bg-[#2D5A27] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1E241E]"
             >
                 Lihat Keranjang & Pesan
             </button>
@@ -155,19 +155,19 @@
     {{-- Mobile Cart Modal --}}
     <div id="mobile-cart-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/50 lg:hidden">
         <div class="w-full max-w-xl rounded-t-3xl bg-white p-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[#F2DFAF] pb-3">
-                <h2 class="text-lg font-bold text-[#073D2B]">Keranjang {{ $table->name }}</h2>
-                <button type="button" onclick="closeMobileCheckout()" class="rounded-full bg-[#FFF0CE] px-3 py-1 text-xs font-bold text-[#5D5B4B]">Tutup</button>
+            <div class="flex items-center justify-between border-b border-[#E8E6DF] pb-3">
+                <h2 class="text-lg font-bold text-[#1E241E]">Keranjang {{ $table->name }}</h2>
+                <button type="button" onclick="closeMobileCheckout()" class="rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-bold text-[#5A635A]">Tutup</button>
             </div>
             <div id="mobile-cart-list" class="max-h-64 space-y-3 overflow-y-auto py-4"></div>
-            <div class="border-t border-[#F2DFAF] pt-3">
-                <label for="mobile_note" class="block text-xs font-semibold text-[#5D5B4B]">Catatan Pesanan (Opsional)</label>
-                <input id="mobile_note" type="text" maxlength="255" placeholder="Contoh: sambal dipisah..." class="mt-1 w-full rounded-xl border border-[#D7C18F] bg-[#FFF0CE] px-3 py-2 text-xs text-[#073D2B]">
+            <div class="border-t border-[#E8E6DF] pt-3">
+                <label for="mobile_note" class="block text-xs font-semibold text-[#5A635A]">Catatan Pesanan (Opsional)</label>
+                <input id="mobile_note" type="text" maxlength="255" placeholder="Contoh: sambal dipisah..." class="mt-1 w-full rounded-xl border border-[#E8E6DF] bg-[#FAF8F5] px-3 py-2 text-xs text-[#1E241E]">
                 <div class="mt-3 flex items-center justify-between">
-                    <span class="text-sm font-medium text-[#5D5B4B]">Total</span>
-                    <span id="mobile-modal-total" class="text-lg font-extrabold text-[#073D2B]">Rp0</span>
+                    <span class="text-sm font-medium text-[#5A635A]">Total</span>
+                    <span id="mobile-modal-total" class="text-lg font-extrabold text-[#1E241E]">Rp0</span>
                 </div>
-                <button type="button" onclick="submitMobileOrder()" class="mt-3 w-full rounded-2xl bg-[#FF5A0A] px-4 py-3.5 text-sm font-bold text-white">
+                <button type="button" onclick="submitMobileOrder()" class="mt-3 w-full rounded-2xl bg-[#2D5A27] px-4 py-3.5 text-sm font-bold text-white">
                     Pesan Sekarang
                 </button>
             </div>
@@ -269,15 +269,15 @@
             if (!item) return;
 
             html += `
-                <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#FFF0CE] px-3 py-2.5">
+                <div class="flex items-center justify-between gap-2 rounded-2xl bg-[#FAF8F5] px-3 py-2.5">
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-bold text-[#073D2B]">${item.name}</p>
-                        <p class="text-xs text-[#6B5E48]">${qty} x ${formatRupiah(item.price)}</p>
+                        <p class="truncate text-sm font-bold text-[#1E241E]">${item.name}</p>
+                        <p class="text-xs text-[#5A635A]">${qty} x ${formatRupiah(item.price)}</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-[#FF5A0A]">${formatRupiah(item.price * qty)}</span>
-                        <button type="button" onclick="updateCart(${item.id}, -1)" class="h-6 w-6 rounded-full border border-[#D7C18F] bg-white text-xs font-bold text-[#FF5A0A]">&minus;</button>
-                        <button type="button" onclick="updateCart(${item.id}, 1)" class="h-6 w-6 rounded-full bg-[#FF5A0A] text-xs font-bold text-white">+</button>
+                        <span class="text-xs font-bold text-[#2D5A27]">${formatRupiah(item.price * qty)}</span>
+                        <button type="button" onclick="updateCart(${item.id}, -1)" class="h-6 w-6 rounded-full border border-[#E8E6DF] bg-white text-xs font-bold text-[#2D5A27]">&minus;</button>
+                        <button type="button" onclick="updateCart(${item.id}, 1)" class="h-6 w-6 rounded-full bg-[#2D5A27] text-xs font-bold text-white">+</button>
                     </div>
                 </div>
             `;
@@ -306,12 +306,12 @@
             activeCategory = btn.dataset.filter;
             document.querySelectorAll('.filter-tab').forEach((tab) => {
                 const isActive = tab === btn;
-                tab.classList.toggle('bg-[#FF5A0A]', isActive);
+                tab.classList.toggle('bg-[#2D5A27]', isActive);
                 tab.classList.toggle('text-white', isActive);
                 tab.classList.toggle('border', !isActive);
-                tab.classList.toggle('border-[#D7C18F]', !isActive);
+                tab.classList.toggle('border-[#E8E6DF]', !isActive);
                 tab.classList.toggle('bg-white', !isActive);
-                tab.classList.toggle('text-[#5D5B4B]', !isActive);
+                tab.classList.toggle('text-[#5A635A]', !isActive);
             });
             applyMenuFilter();
         });

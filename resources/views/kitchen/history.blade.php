@@ -8,10 +8,10 @@
         <p class="mt-1 text-sm text-stone-400">Daftar pesanan yang telah selesai dimasak dan diantarkan ke meja.</p>
     </div>
 
-    <div class="mt-6 overflow-hidden rounded-3xl border border-[#104C36] bg-[#083A2B] shadow-xl">
+    <div class="mt-6 overflow-hidden rounded-3xl border border-[#376A31] bg-[#2D5A27] shadow-xl">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-[#104C36] text-left text-sm">
-                <thead class="bg-[#062F21] text-xs font-bold uppercase tracking-wider text-stone-400">
+            <table class="min-w-full divide-y divide-[#376A31] text-left text-sm">
+                <thead class="bg-[#1E241E] text-xs font-bold uppercase tracking-wider text-stone-400">
                     <tr>
                         <th class="px-4 py-4">Kode</th>
                         <th class="px-4 py-4">Meja</th>
@@ -40,7 +40,7 @@
             </table>
         </div>
         @if($orders->hasPages())
-            <div class="border-t border-[#104C36] px-4 py-3">
+            <div class="border-t border-[#376A31] px-4 py-3">
                 {{ $orders->links() }}
             </div>
         @endif

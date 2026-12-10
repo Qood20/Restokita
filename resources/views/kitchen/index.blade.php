@@ -9,7 +9,7 @@
             <p class="mt-1 text-sm text-stone-400">Hanya pesanan yang sudah lunas (QRIS atau Tunai terkonfirmasi kasir) yang masuk ke antrian dapur.</p>
         </div>
         <div class="flex items-center gap-2.5">
-            <span id="kds-clock" class="rounded-xl border border-[#104C36] bg-[#083A2B] px-3.5 py-1.5 font-mono text-xs font-bold text-amber-300">--:--:--</span>
+            <span id="kds-clock" class="rounded-xl border border-[#376A31] bg-[#2D5A27] px-3.5 py-1.5 font-mono text-xs font-bold text-amber-300">--:--:--</span>
             <span class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
                 <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
                 Live Antrian
@@ -18,10 +18,10 @@
     </div>
 
     {{-- Kitchen Queue Table --}}
-    <div class="mt-6 overflow-hidden rounded-3xl border border-[#104C36] bg-[#083A2B] shadow-xl">
+    <div class="mt-6 overflow-hidden rounded-3xl border border-[#376A31] bg-[#2D5A27] shadow-xl">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-[#104C36] text-left text-sm">
-                <thead class="bg-[#062F21] text-xs font-bold uppercase tracking-wider text-stone-400">
+            <table class="min-w-full divide-y divide-[#376A31] text-left text-sm">
+                <thead class="bg-[#1E241E] text-xs font-bold uppercase tracking-wider text-stone-400">
                     <tr>
                         <th class="px-4 py-4">No</th>
                         <th class="px-4 py-4">Meja</th>
@@ -42,26 +42,26 @@
                                 default => 'bg-stone-700 text-stone-300',
                             };
                             $actionStyle = match ($order->kitchen_status) {
-                                \App\Enums\KitchenStatus::WaitingList => 'bg-amber-500 text-[#062F21] hover:bg-amber-400',
-                                \App\Enums\KitchenStatus::Processing => 'bg-emerald-500 text-[#062F21] hover:bg-emerald-400',
-                                \App\Enums\KitchenStatus::Ready => 'bg-stone-200 text-[#062F21] hover:bg-white',
+                                \App\Enums\KitchenStatus::WaitingList => 'bg-amber-500 text-[#1E241E] hover:bg-amber-400',
+                                \App\Enums\KitchenStatus::Processing => 'bg-emerald-500 text-[#1E241E] hover:bg-emerald-400',
+                                \App\Enums\KitchenStatus::Ready => 'bg-stone-200 text-[#1E241E] hover:bg-white',
                                 default => 'bg-stone-600 text-white',
                             };
                         @endphp
                         <tr class="transition hover:bg-[#0E412F]">
                             <td class="px-4 py-4">
-                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#04291D] font-mono text-sm font-extrabold text-amber-300">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#1E241E] font-mono text-sm font-extrabold text-amber-300">
                                     #{{ $index + 1 }}
                                 </span>
                             </td>
                             <td class="px-4 py-4">
-                                <span class="inline-flex rounded-xl bg-[#104C36] px-3 py-1.5 text-xs font-bold text-white">{{ $order->table->name }}</span>
+                                <span class="inline-flex rounded-xl bg-[#376A31] px-3 py-1.5 text-xs font-bold text-white">{{ $order->table->name }}</span>
                                 <span class="mt-1 block font-mono text-[11px] text-stone-400">{{ $order->order_code }}</span>
                             </td>
                             <td class="px-4 py-4">
                                 <ul class="space-y-1">
                                     @foreach($order->items as $item)
-                                        <li class="text-sm font-semibold text-[#FFF7E9]">
+                                        <li class="text-sm font-semibold text-[#FAF8F5]">
                                             <span class="font-mono text-amber-300">{{ $item->quantity }}x</span> {{ $item->item_name }}
                                         </li>
                                     @endforeach
@@ -111,9 +111,9 @@
     </div>
 
     {{-- Bottom 3-Stage Visual Pipeline matching Reference Image --}}
-    <section class="mt-6 rounded-3xl border border-[#104C36] bg-[#083A2B] p-5">
+    <section class="mt-6 rounded-3xl border border-[#376A31] bg-[#2D5A27] p-5">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div class="flex items-center justify-between rounded-2xl border border-amber-400/25 bg-[#062F21] p-4">
+            <div class="flex items-center justify-between rounded-2xl border border-amber-400/25 bg-[#1E241E] p-4">
                 <div class="flex items-center gap-3">
                     <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6">
@@ -129,7 +129,7 @@
                 <span id="count-waiting-list" class="font-mono text-2xl font-extrabold text-amber-300">{{ $counts['waiting_list'] }}</span>
             </div>
 
-            <div class="flex items-center justify-between rounded-2xl border border-sky-400/25 bg-[#062F21] p-4">
+            <div class="flex items-center justify-between rounded-2xl border border-sky-400/25 bg-[#1E241E] p-4">
                 <div class="flex items-center gap-3">
                     <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-300">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6">
@@ -145,7 +145,7 @@
                 <span id="count-processing" class="font-mono text-2xl font-extrabold text-sky-300">{{ $counts['processing'] }}</span>
             </div>
 
-            <div class="flex items-center justify-between rounded-2xl border border-emerald-400/25 bg-[#062F21] p-4">
+            <div class="flex items-center justify-between rounded-2xl border border-emerald-400/25 bg-[#1E241E] p-4">
                 <div class="flex items-center gap-3">
                     <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="h-6 w-6">
@@ -205,9 +205,9 @@
                 }[order.kitchen_status] || 'bg-stone-700 text-stone-300';
 
                 const actionStyle = {
-                    waiting_list: 'bg-amber-500 text-[#062F21] hover:bg-amber-400',
-                    processing: 'bg-emerald-500 text-[#062F21] hover:bg-emerald-400',
-                    ready: 'bg-stone-200 text-[#062F21] hover:bg-white',
+                    waiting_list: 'bg-amber-500 text-[#1E241E] hover:bg-amber-400',
+                    processing: 'bg-emerald-500 text-[#1E241E] hover:bg-emerald-400',
+                    ready: 'bg-stone-200 text-[#1E241E] hover:bg-white',
                 }[order.kitchen_status] || 'bg-stone-600 text-white';
 
                 const methodBadge = order.payment_method === 'qris'
@@ -215,7 +215,7 @@
                     : 'bg-amber-500/20 text-amber-300';
 
                 const itemsHtml = order.items.map((item) =>
-                    `<li class="text-sm font-semibold text-[#FFF7E9]"><span class="font-mono text-amber-300">${item.quantity}x</span> ${escapeHtml(item.name)}</li>`
+                    `<li class="text-sm font-semibold text-[#FAF8F5]"><span class="font-mono text-amber-300">${item.quantity}x</span> ${escapeHtml(item.name)}</li>`
                 ).join('');
 
                 const noteHtml = order.customer_note
@@ -234,10 +234,10 @@
                 return `
                     <tr class="transition hover:bg-[#0E412F]">
                         <td class="px-4 py-4">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#04291D] font-mono text-sm font-extrabold text-amber-300">#${order.queue_number}</span>
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#1E241E] font-mono text-sm font-extrabold text-amber-300">#${order.queue_number}</span>
                         </td>
                         <td class="px-4 py-4">
-                            <span class="inline-flex rounded-xl bg-[#104C36] px-3 py-1.5 text-xs font-bold text-white">${escapeHtml(order.table_name)}</span>
+                            <span class="inline-flex rounded-xl bg-[#376A31] px-3 py-1.5 text-xs font-bold text-white">${escapeHtml(order.table_name)}</span>
                             <span class="mt-1 block font-mono text-[11px] text-stone-400">${escapeHtml(order.order_code)}</span>
                         </td>
                         <td class="px-4 py-4"><ul class="space-y-1">${itemsHtml}</ul>${noteHtml}</td>
